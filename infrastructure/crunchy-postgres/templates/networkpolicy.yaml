@@ -1,0 +1,52 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "crunchy-postgres.fullname" . }}-allow-same-namespace
+spec:
+  podSelector:
+    matchLabels:
+      postgres-operator.crunchydata.com/cluster: {{ include "crunchy-postgres.fullname" . }}
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              postgres-operator.crunchydata.com/cluster: {{ include "crunchy-postgres.fullname" . }}
+    {{- range .Values.networkPolicy.ingressFromSelectors }}
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- toYaml . | nindent 14 }}
+    {{- end }}
+  policyTypes:
+    - Ingress
+{{- if or .Values.crunchy.proxy.transportClaim.enabled .Values.networkPolicy.pgbouncerIngressFrom }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "crunchy-postgres.fullname" . }}-allow-pgbouncer-ingress
+spec:
+  podSelector:
+    matchLabels:
+      postgres-operator.crunchydata.com/cluster: {{ include "crunchy-postgres.fullname" . }}
+      postgres-operator.crunchydata.com/role: pgbouncer
+  ingress:
+    {{- if .Values.crunchy.proxy.transportClaim.enabled }}
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              network.openshift.io/policy-group: ingress
+      ports:
+        - protocol: TCP
+          port: 5432
+    {{- end }}
+    {{- range .Values.networkPolicy.pgbouncerIngressFrom }}
+    - from:
+        {{- toYaml (list .) | nindent 8 }}
+      ports:
+        - protocol: TCP
+          port: 5432
+    {{- end }}
+  policyTypes:
+    - Ingress
+{{- end }}
