@@ -5,12 +5,12 @@ metadata:
 spec:
   podSelector:
     matchLabels:
-      app.kubernetes.io/instance: {{ include "crunchy-postgres.fullname" . }}
+      app.kubernetes.io/instance: {{ .Release.Name }}
   ingress:
     - from:
         - podSelector:
             matchLabels:
-              app.kubernetes.io/instance: {{ include "crunchy-postgres.fullname" . }}
+              app.kubernetes.io/instance: {{ .Release.Name }}
     {{- range .Values.networkPolicy.ingressFromSelectors }}
     - from:
         - podSelector:

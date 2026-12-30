@@ -22,9 +22,9 @@ Assumptions:
 
 1. Login to `oc` 
 1. Confirm you are in the correct namespace and cluster by entering `oc project`
-1. Run `cd C:\Data\RIDE\`
+1. Run `cd C:\Data\FOLDER\`
 1. Confirm the values file has all values set as you like. Then fill in any of these values below as required:
-1.        helm install ENV-ride-db \
+1.        helm install ENV-PROJECT-db \
           -f ./infrastructure/crunchy-postgres/values-ENV.yaml \
           ./infrastructure/crunchy-postgres \
           --set crunchy.pgBackRest.s3.bucket="${{ secrets.CRUNCHY_S3_BUCKET }}" \
