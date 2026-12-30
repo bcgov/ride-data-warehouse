@@ -32,7 +32,7 @@ permissions:
 jobs:
   shutdown-gold-db:
     if: ${{ github.event.inputs.step == '1. Shutdown Gold DB' }}
-    runs-on: ubunto-latest
+    runs-on: ubuntu-latest
     name: 1. Shutdown Gold DB
     environment:
       name: ${{ github.event.inputs.environment }}
@@ -75,7 +75,7 @@ jobs:
 
   delete-gold-db:
     if: ${{ github.event.inputs.step == '2. Delete Gold DB' }}
-    runs-on: ubunto-latest
+    runs-on: ubuntu-latest
     name: 2. Delete Gold DB
     environment:
       name: ${{ github.event.inputs.environment }}
@@ -112,7 +112,7 @@ jobs:
 
   rebuild-gold-standby:
     if: ${{ github.event.inputs.step == '3. Rebuild Gold as Standby' }}
-    runs-on: ubunto-latest
+    runs-on: ubuntu-latest
     name: 3. Rebuild Gold as Standby
     environment:
       name: ${{ github.event.inputs.environment }}
@@ -165,7 +165,7 @@ jobs:
 
   set-gold-primary:
     if: ${{ github.event.inputs.step == '4. Set Gold as Primary' }}
-    runs-on: ubunto-latest
+    runs-on: ubuntu-latest
     name: 4. Set Gold as Primary
     environment:
       name: ${{ github.event.inputs.environment }}
