@@ -32,8 +32,7 @@ permissions:
 jobs:
   shutdown-gold-db:
     if: ${{ github.event.inputs.step == '1. Shutdown Gold DB' }}
-    runs-on:
-        group: Larger Runners - OpenShift Static-IP
+    runs-on: ubunto-latest
     name: 1. Shutdown Gold DB
     environment:
       name: ${{ github.event.inputs.environment }}
@@ -76,9 +75,8 @@ jobs:
 
   delete-gold-db:
     if: ${{ github.event.inputs.step == '2. Delete Gold DB' }}
-    runs-on:
-        group: Larger Runners - OpenShift Static-IP
-    name: 3. Delete Gold DB
+    runs-on: ubunto-latest
+    name: 2. Delete Gold DB
     environment:
       name: ${{ github.event.inputs.environment }}
     steps:
@@ -114,9 +112,8 @@ jobs:
 
   rebuild-gold-standby:
     if: ${{ github.event.inputs.step == '3. Rebuild Gold as Standby' }}
-    runs-on:
-        group: Larger Runners - OpenShift Static-IP
-    name: 4. Rebuild Gold as Standby
+    runs-on: ubunto-latest
+    name: 3. Rebuild Gold as Standby
     environment:
       name: ${{ github.event.inputs.environment }}
     steps:
@@ -168,9 +165,8 @@ jobs:
 
   set-gold-primary:
     if: ${{ github.event.inputs.step == '4. Set Gold as Primary' }}
-    runs-on:
-        group: Larger Runners - OpenShift Static-IP
-    name: 6. Set Gold as Primary
+    runs-on: ubunto-latest
+    name: 4. Set Gold as Primary
     environment:
       name: ${{ github.event.inputs.environment }}
     steps:
